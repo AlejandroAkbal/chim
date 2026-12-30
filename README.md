@@ -137,7 +137,7 @@ with transaction(RemoteHost("user@host"), DEFAULT_DATA_DIR + r"\MyMod.esp") as t
 
 ## MCP tool surface (43 tools)
 
-All 43 tools are registered in [`chim/server.py`](chim/server.py) (see [`docs/TOOLS.md`](docs/TOOLS.md) for the Skyrim SE parameter reference).
+All 43 tools are registered in [`chim/server.py`](chim/server.py) (see [`docs/TOOLS.md`](docs/TOOLS.md) for the Skyrim SE plugin and save parameter notes; the newer `TES3` and mod/BSA tools are documented inline in `chim/server.py`).
 
 | Domain | Count | Tools |
 | :--- | ---: | :--- |
@@ -169,10 +169,10 @@ The MCP server resolves bare filenames and host targets through environment vari
 | `CHIM_DATA_DIR` | Steam SE `Data` on Windows/remote, else CWD | Directory for bare Skyrim SE plugin names |
 | `CHIM_SAVE_DIR` | Per-user SE `Saves` on Windows/remote, else CWD | Directory for bare `.ess` save filenames |
 | `CHIM_MW_DATA_DIR` | Steam Morrowind `Data Files` on Windows/remote, else CWD | Directory for bare Morrowind `TES3` plugin names |
-| `CHIM_OPENMW_CFG` | unset | Path to `openmw.cfg` for OpenMW/TES3MP load-order and asset resolution |
-| `CHIM_PLUGINS_TXT` | unset | Path to Skyrim `plugins.txt` for load-order operations |
-| `CHIM_MOD_MANIFESTS` | unset | Directory storing `chim` mod install manifests |
-| `CHIM_DOWNLOADS` | unset | Default archive directory for `mod_install` |
+| `CHIM_OPENMW_CFG` | `%USERPROFILE%\Documents\My Games\OpenMW\openmw.cfg` on Windows/remote, else `./openmw.cfg` | Path to `openmw.cfg` for OpenMW/TES3MP load-order and asset resolution |
+| `CHIM_PLUGINS_TXT` | `%LOCALAPPDATA%\Skyrim Special Edition\plugins.txt` on Windows/remote, else `./plugins.txt` | Path to Skyrim `plugins.txt` for load-order operations |
+| `CHIM_MOD_MANIFESTS` | `chim_mods` sibling directory next to `openmw.cfg` | Directory storing `chim` mod install manifests |
+| `CHIM_DOWNLOADS` | `%USERPROFILE%\Downloads` on Windows/remote, else CWD | Default archive directory for `mod_install` |
 
 ## Safety model
 
